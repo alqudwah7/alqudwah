@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-brand-orange: #f3a953;
+  --color-brand-dark: #3c2a2a;
+  --color-brand-light: #fbeed9;
+  --color-brand-tan: #d1b199;
+}
+
+@layer base {
+  html {
+    font-family: "Inter", sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Inter", sans-serif;
+    overflow-x: clip;
+    transition: background-color 250ms ease, color 250ms ease;
+  }
+}
+
+/* Blob animation matching original AlqudwahOfficial hero */
+@keyframes blob {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+}
+
+.animate-blob {
+  animation: blob 7s infinite;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+/* Signature layered curve matching original AlqudwahOfficial */
+.layered-curve {
+  position: relative;
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+}
+
+.layered-curve::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  bottom: 50%;
+  background-color: #d1b199;
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+  z-index: -1;
+}
+
+@media (min-width: 1024px) {
+  .layered-curve {
+    border-top-left-radius: 60px;
+    border-top-right-radius: 60px;
+  }
+
+  .layered-curve::before {
+    top: -18px;
+    border-top-left-radius: 60px;
+    border-top-right-radius: 60px;
+  }
+}
+
+
+/* Members infinite wheel picker & role switch */
+.year-scroll-container {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+
+.year-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+.year-item {
+  scroll-snap-align: center;
+  transition: all 0.3s ease;
+  user-select: none;
+}
+
+.role-switch-container {
+  position: relative;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.role-indicator {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  width: calc(50% - 4px);
+  background-color: #3c2a2a;
+  border-radius: 9999px;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

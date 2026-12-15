@@ -1,0 +1,6 @@
+{
+  "name": "ALQUDWAH Official — Ahlul Qurra' Darullughah Wadda'wah",
+  "description": "Portal resmi organisasi publik ALQUDWAH (Ahlul Qurra' Darullughah Wadda'wah) dengan dukungan mode gelap, caching PWA, notifikasi push real-time, dan keamanan data terenkripsi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
