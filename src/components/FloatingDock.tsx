@@ -82,7 +82,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
     {
       id: 'welcome',
       sender: 'model',
-      text: 'Halo! Saya Asisten AI Alqudwah. Ada yang bisa saya bantu terkait informasi lembaga, program pendidikan, atau pendaftaran?',
+      text: 'Halo! Saya Asisten AI Al-Qudwah. Ada yang bisa saya bantu terkait informasi lembaga, program pendidikan, atau pendaftaran?',
     },
   ]);
 
@@ -226,7 +226,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
         type="button"
         onClick={() => setChatOpen((v) => !v)}
         aria-expanded={chatOpen}
-        aria-label="Buka Asisten ALQUDWAH"
+        aria-label="Buka Asisten AL-QUDWAH"
         className="fixed bottom-6 right-6 z-50 bg-[#f3a953] text-white w-14 h-14 rounded-full shadow-[0_5px_15px_rgba(243,169,83,0.4)] flex items-center justify-center hover:scale-110 transition-transform duration-300"
       >
         <MessageSquare className="w-6 h-6" aria-hidden="true" />
@@ -318,7 +318,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
       {cartOpen && (
         <div
           role="dialog"
-          aria-label="Keranjang Belanja Alqudwah Store"
+          aria-label="Keranjang Belanja Al-Qudwah Store"
           className="fixed inset-0 z-50 flex justify-end bg-black/45 backdrop-blur-xs"
         >
           <div className="w-full max-w-md bg-white h-full flex flex-col border-l border-gray-200 shadow-2xl">
@@ -344,7 +344,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                     Pesanan Berhasil Dicatat
                   </p>
                   <p className="text-xs text-gray-600 leading-relaxed">
-                    Silakan lanjutkan konfirmasi pengiriman melalui kontak resmi Alqudwah Store.
+                    Silakan lanjutkan konfirmasi pengiriman melalui kontak resmi Al-Qudwah Store.
                   </p>
                 </div>
               ) : cart.length === 0 ? (
@@ -432,7 +432,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
       {chatOpen && (
         <div
           role="dialog"
-          aria-label="Asisten Virtual ALQUDWAH"
+          aria-label="Asisten Virtual AL-QUDWAH"
           className="fixed bottom-24 right-6 z-50 w-[90vw] md:w-96 max-w-sm bg-white rounded-2xl shadow-[0_10px_40px_rgba(0,0,0,0.15)] border border-gray-100 flex flex-col overflow-hidden"
         >
           <div className="bg-[#3c2a2a] text-white p-4 flex justify-between items-center shadow-md z-10">
@@ -441,7 +441,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
                 <Bot className="w-4 h-4" aria-hidden="true" />
               </div>
               <div>
-                <h4 className="font-bold text-sm">Asisten Alqudwah</h4>
+                <h4 className="font-bold text-sm">Asisten Al-Qudwah</h4>
                 <p className="text-[10px] text-gray-300">Asisten Resmi Lembaga</p>
               </div>
             </div>
@@ -489,7 +489,7 @@ export const FloatingDock: React.FC<FloatingDockProps> = ({
               value={chatInput}
               onChange={(e) => setChatInput(e.target.value)}
               placeholder="Ketik pertanyaan Anda..."
-              aria-label="Ketik pertanyaan untuk Asisten Alqudwah"
+              aria-label="Ketik pertanyaan untuk Asisten Al-Qudwah"
               maxLength={400}
               className="flex-1 bg-gray-50 border border-gray-200 rounded-full px-4 py-2.5 text-[13px] focus:outline-none focus:border-[#f3a953] transition-colors text-black"
             />

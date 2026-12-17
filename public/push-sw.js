@@ -10,7 +10,7 @@ function resolveScopedUrl(relPath) {
 
 self.addEventListener('push', (event) => {
   let payload = {
-    title: 'ALQUDWAH Official',
+    title: 'AL-QUDWAH Official',
     body: 'Pembaruan konten baru telah tersedia.',
     url: '/update',
     tag: 'alqudwah-update',

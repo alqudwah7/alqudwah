@@ -44,7 +44,7 @@ export const DonatePage: React.FC = () => {
         <div className="w-[70px] h-[70px] mx-auto rounded-full bg-brand-light flex items-center justify-center mb-5 shadow-sm overflow-hidden">
           <img
             src={withBase('/optimized/logo-sm.webp')}
-            alt="Logo ALQUDWAH"
+            alt="Logo AL-QUDWAH"
             width={56}
             height={56}
             className="w-14 h-14 object-contain"
@@ -60,12 +60,12 @@ export const DonatePage: React.FC = () => {
         </div>
 
         <h1 className="text-2xl md:text-[28px] font-black text-black mb-3 tracking-tight leading-tight">
-          Donasi Kegiatan <span className="text-brand-orange">Alqudwah</span>
+          Donasi Kegiatan <span className="text-brand-orange">Al-Qudwah</span>
         </h1>
         <p className="text-black font-medium text-[13px] md:text-[14.5px] mb-6 leading-[1.6] opacity-90">
           Donasi saat ini diperuntukkan bagi acara{' '}
           <strong className="font-bold text-black">
-            Hauliah KH. Zaini bin Abdul Ghani dan Pelantikan Kepengurusan Jam&apos;iyyah Alqudwah
+            Hauliah KH. Zaini bin Abdul Ghani dan Pelantikan Kepengurusan Jam&apos;iyyah Al-Qudwah
           </strong>
           .
         </p>
@@ -148,8 +148,8 @@ interface TimelineNode {
 }
 
 const ABOUT_TIMELINE_NODES: TimelineNode[] = [
-  { id: 'tentang-alqudwah', label: 'Tentang Alqudwah' },
-  { id: 'apa-itu-alqudwah', label: 'Apa itu Alqudwah?' },
+  { id: 'tentang-alqudwah', label: 'Tentang Al-Qudwah' },
+  { id: 'apa-itu-alqudwah', label: 'Apa itu Al-Qudwah?' },
   { id: 'sejarah-alqudwah', label: 'Sejarah Berdiri' },
   { id: 'website-alqudwah', label: 'Visi & Website' },
   { id: 'hubungi-kami', label: 'Hubungi Kami' },
@@ -261,31 +261,31 @@ export const AboutPage: React.FC = () => {
               Profil Lembaga
             </div>
             <h1 className="text-4xl sm:text-5xl md:text-[54px] font-black text-black leading-[1.1] tracking-tight">
-              Tentang <span className="text-brand-orange">Alqudwah</span>
+              Tentang <span className="text-brand-orange">Al-Qudwah</span>
             </h1>
 
             <hr className="border-0 border-t-[4px] border-dashed border-black w-full my-8" />
 
             <p className="text-base sm:text-lg font-extrabold text-black tracking-tight">
-              Mengenal Lebih Dekat Alqudwah Terbuka
+              Mengenal Lebih Dekat Al-Qudwah Terbuka
             </p>
           </section>
 
           {/* 2. Apa itu Alqudwah? + Large Rounded Dark-Brown Card */}
           <section id="apa-itu-alqudwah" className="space-y-6 scroll-mt-32">
             <h2 className="text-2xl sm:text-[26px] font-black text-black text-center">
-              Apa itu <span className="text-brand-orange">Alqudwah</span>?
+              Apa itu <span className="text-brand-orange">Al-Qudwah</span>?
             </h2>
 
             <div className="bg-[#59433d] text-white rounded-[2.25rem] p-8 sm:p-11 shadow-[0_18px_40px_-15px_rgba(60,42,42,0.28)] space-y-5 leading-relaxed">
               <p className="text-sm sm:text-[15.5px] text-white/95">
-                <strong className="text-[#f3a953]">ALQUDWAH</strong> (Ahlul Qurra&apos;
+                <strong className="text-[#f3a953]">AL-QUDWAH</strong> (Ahlul Qurra&apos;
                 Darullughah Wadda&apos;wah) adalah organisasi dan wadah pembinaan Al-Qur&apos;an
                 resmi di bawah naungan Pondok Pesantren Darullughah Wadda&apos;wah, Bangil,
                 Pasuruan.
               </p>
               <p className="text-sm sm:text-[15.5px] text-white/90">
-                Fokus utama Alqudwah ialah mencetak generasi qari&apos; Al-Qur&apos;an yang fasih
+                Fokus utama Al-Qudwah ialah mencetak generasi qari&apos; Al-Qur&apos;an yang fasih
                 tajwid bersanad, mendalami ilmu qira&apos;at serta nagham, dan menghidupkan akhlak
                 Qur&apos;ani dalam khidmat kepada umat.
               </p>
@@ -344,7 +344,7 @@ export const AboutPage: React.FC = () => {
                     Transformasi · 2026
                   </span>
                   <h3 className="text-base sm:text-lg font-extrabold text-white mb-1">
-                    Portal Terbuka Alqudwah Official
+                    Portal Terbuka Al-Qudwah Official
                   </h3>
                   <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
                     Membuka akses informasi kegiatan, arsip kepengurusan lintas angkatan, dan kanal
@@ -373,7 +373,7 @@ export const AboutPage: React.FC = () => {
               <div className="space-y-3">
                 <h3 className="text-lg font-black text-[#f3a953]">Tentang Website Ini</h3>
                 <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-                  Portal Alqudwah dirancang dengan navigasi cepat, arsip kepengurusan per tahun,
+                  Portal Al-Qudwah dirancang dengan navigasi cepat, arsip kepengurusan per tahun,
                   katalog karya santri, serta siaran pengumuman langsung berbasis notifikasi push
                   dengan perlindungan data publik yang ketat.
                 </p>
@@ -389,7 +389,7 @@ export const AboutPage: React.FC = () => {
 
             <div className="bg-[#59433d] text-white rounded-[2.25rem] p-8 sm:p-11 shadow-[0_18px_40px_-15px_rgba(60,42,42,0.28)] grid md:grid-cols-12 gap-8 items-start">
               <div className="md:col-span-5 space-y-4">
-                <h3 className="text-lg font-black text-[#f3a953]">Sekretariat Alqudwah</h3>
+                <h3 className="text-lg font-black text-[#f3a953]">Sekretariat Al-Qudwah</h3>
                 <p className="text-xs sm:text-sm text-white/90 leading-relaxed flex items-start gap-2.5">
                   <MapPin className="w-4 h-4 text-[#f3a953] shrink-0 mt-0.5" aria-hidden="true" />
                   Jl. Raya Raci No. 51, RT. 04 / RW. 03 Panumbuan, Raci 67153 Bangil - Pasuruan -
@@ -408,7 +408,7 @@ export const AboutPage: React.FC = () => {
                       Pesan Diterima ({sentRef})
                     </p>
                     <p className="text-xs text-gray-600">
-                      Terima kasih telah menghubungi ALQUDWAH. Pengurus kami akan segera merespons.
+                      Terima kasih telah menghubungi AL-QUDWAH. Pengurus kami akan segera merespons.
                     </p>
                     <button
                       type="button"
@@ -470,7 +470,7 @@ export const AboutPage: React.FC = () => {
 
       {/* RIGHT STICKY DARK-BROWN TIMELINE SIDEBAR matching user's design mockup */}
       <aside
-        aria-label="Linimasa Tentang Alqudwah"
+        aria-label="Linimasa Tentang Al-Qudwah"
         className="hidden lg:flex lg:w-[270px] xl:w-[310px] shrink-0 bg-[#3c2a2a] text-white relative"
       >
         <div className="sticky top-0 h-screen w-full flex flex-col justify-center items-center pt-20 pb-10 px-4">

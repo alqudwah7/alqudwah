@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { BookOpen, ShoppingCart, Box, Heart, MessageCircle, X, BellRing } from 'lucide-react';
+import { BookOpen, ShoppingCart, Box, Heart, MessageCircle } from 'lucide-react';
 import type { AppRoute } from '../components/Navbar';
 import type { UpdateItem } from '../utils/catalog';
 import { withBase } from '../utils/paths';
@@ -9,6 +9,7 @@ interface HomePageProps {
   onNavigate: (route: AppRoute) => void;
   onPrefetch: (route: AppRoute) => void;
   onOpenNotifications: () => void;
+  onOpenUpdateDetail: (updateId: string) => void;
 }
 
 const INSTAGRAM_POSTS = [
@@ -23,7 +24,7 @@ const INSTAGRAM_POSTS = [
   {
     id: 'ig-2',
     src: '/assets/aistudio/Screenshot_2026-12-15_100647_cf2c882d.png',
-    alt: 'POV Alasan Santri Ngga Bisa Jauh dari Al-Quran — ALQUDWAH',
+    alt: 'POV Alasan Santri Ngga Bisa Jauh dari Al-Quran — AL-QUDWAH',
     objectClass: 'object-[50%_14%]',
     likes: 256,
     comments: 24,
@@ -31,7 +32,7 @@ const INSTAGRAM_POSTS = [
   {
     id: 'ig-3',
     src: '/assets/aistudio/Screenshot_2026-12-15_131228_34a302eb.png',
-    alt: 'Hidup Kita Tidak Akan Lurus Kecuali Dengannya — Property of Alqudwah',
+    alt: 'Hidup Kita Tidak Akan Lurus Kecuali Dengannya — Property of Al-Qudwah',
     objectClass: 'object-[50%_22%]',
     likes: 310,
     comments: 45,
@@ -71,8 +72,8 @@ export const HomePage: React.FC<HomePageProps> = ({
   onNavigate,
   onPrefetch,
   onOpenNotifications,
+  onOpenUpdateDetail,
 }) => {
-  const [showDetailModal, setShowDetailModal] = useState(false);
   const [countersVisible, setCountersVisible] = useState(false);
   const countersRef = useRef<HTMLDivElement>(null);
 
@@ -134,7 +135,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <h1 className="text-5xl md:text-[54px] font-black text-black leading-[1.1] tracking-tight">
               Website
               <br />
-              <span className="text-brand-orange">Alqudwah 0.1</span>
+              <span className="text-brand-orange">Al-Qudwah 0.1</span>
               <br />
               Telah rilis!
             </h1>
@@ -144,7 +145,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <br />
               untuk mengembangkan organisasi
               <br />
-              ALQUDWAH khususnya dan menjadi
+              AL-QUDWAH khususnya dan menjadi
               <br />
               sarana pendidikan yang lebih luas umumnya.
             </p>
@@ -152,7 +153,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="flex flex-wrap gap-4 mt-3">
               <button
                 type="button"
-                onClick={() => setShowDetailModal(true)}
+                onClick={() => onOpenUpdateDetail(latestUpdate.id)}
                 className="bg-brand-orange text-white px-7 py-3 rounded-full text-sm font-bold hover:bg-orange-500 hover:-translate-y-0.5 transition-all shadow-[0_5px_15px_rgba(243,169,83,0.3)]"
               >
                 Detail Update
@@ -176,7 +177,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="justify-center items-center relative z-10 hidden md:flex">
             <img
               src={withBase('/optimized/logo.webp')}
-              alt="Logo Resmi ALQUDWAH Ahlul Qurra Darullughah Wadda'wah"
+              alt="Logo Resmi AL-QUDWAH Ahlul Qurra Darullughah Wadda'wah"
               width={350}
               height={350}
               decoding="async"
@@ -195,7 +196,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             Ringkasan
           </h2>
           <p className="text-base md:text-lg font-medium max-w-2xl text-white z-10 relative">
-            Dengan ini kami mempersembahkan Alqudwah kepada dunia luas
+            Dengan ini kami mempersembahkan Al-Qudwah kepada dunia luas
           </p>
         </section>
 
@@ -236,7 +237,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
                 <h3 className="font-black text-[17px] mb-3 text-black">Store</h3>
                 <p className="text-[11px] text-black font-medium leading-relaxed">
-                  Merchandise dan karya resmi Alqudwah
+                  Merchandise dan karya resmi Al-Qudwah
                 </p>
               </button>
 
@@ -292,7 +293,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               Ringkasan
             </h2>
             <p className="text-[15px] md:text-[17px] text-black font-medium leading-[1.6]">
-              ALQUDWAH (Ahlul Qurra&apos; Darullughah Wadda&apos;wah) adalah wadah pembinaan
+              AL-QUDWAH (Ahlul Qurra&apos; Darullughah Wadda&apos;wah) adalah wadah pembinaan
               qari&apos;, tajwid bersanad, ilmu qira&apos;at serta nagham, dan pengabdian santri
               yang berpusat di Bangil, Pasuruan untuk menghidupkan akhlak Qur&apos;ani dalam
               khidmat kepada umat.
@@ -313,7 +314,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <div className="w-[50px] h-[50px] rounded-full border border-gray-300 overflow-hidden flex items-center justify-center bg-white shadow-sm">
                     <img
                       src={withBase('/optimized/logo-sm.webp')}
-                      alt="Profil Instagram ALQUDWAH"
+                      alt="Profil Instagram AL-QUDWAH"
                       width={50}
                       height={50}
                       loading="lazy"
@@ -366,67 +367,6 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </section>
       </main>
-
-      {/* Detail Update Modal */}
-      {showDetailModal && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Detail Rilis Terbaru"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
-          onClick={() => setShowDetailModal(false)}
-        >
-          <div
-            className="w-full max-w-lg rounded-[2rem] bg-white border border-gray-100 p-8 shadow-2xl space-y-5"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <span className="inline-flex items-center gap-1.5 bg-orange-100/80 text-brand-orange text-[11px] font-extrabold px-3 py-1 rounded-full mb-2">
-                  {latestUpdate.category} · {latestUpdate.dateLabel}
-                </span>
-                <h3 className="text-xl font-black text-black leading-snug">
-                  {latestUpdate.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowDetailModal(false)}
-                aria-label="Tutup detail update"
-                className="p-2 rounded-full hover:bg-gray-100 text-black"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <p className="text-sm text-gray-700 leading-relaxed">
-              {latestUpdate.detail}
-            </p>
-            <div className="flex flex-wrap gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setShowDetailModal(false);
-                  onNavigate('/update');
-                }}
-                className="bg-brand-orange text-white px-6 py-2.5 rounded-full text-xs font-bold hover:bg-orange-500 transition-colors"
-              >
-                Lihat Semua Update
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowDetailModal(false);
-                  onOpenNotifications();
-                }}
-                className="inline-flex items-center gap-2 border-2 border-black text-black px-5 py-2.5 rounded-full text-xs font-bold hover:bg-gray-50 transition-colors"
-              >
-                <BellRing className="w-3.5 h-3.5" aria-hidden="true" />
-                Notifikasi Push
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

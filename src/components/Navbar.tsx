@@ -8,6 +8,7 @@ export type AppRoute =
   | '/program'
   | '/anggota'
   | '/store'
+  | '/verifikasi'
   | '/donasi'
   | '/tentang';
 
@@ -49,8 +50,8 @@ export const Navbar: React.FC<NavbarProps> = ({
         >
           <div className="w-8 h-8 rounded-full border border-[#f3a953] flex items-center justify-center overflow-hidden bg-white">
             <img
-              src={withBase('/optimized/logo-sm.webp')}
-              alt="Logo ALQUDWAH"
+              src={withBase('/logo.png')}
+              alt="Logo AL-QUDWAH"
               width={32}
               height={32}
               decoding="sync"
@@ -60,7 +61,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
           <div className="flex flex-col leading-none justify-center">
             <span className="font-bold text-black text-base sm:text-lg tracking-tight">
-              ALQUDWAH
+              AL-QUDWAH
             </span>
             <span className="text-[0.60rem] text-black font-medium mt-0.5 hidden sm:block">
               Ahlul Qurra&apos; Darullughah Wadda&apos;wah
@@ -69,7 +70,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </a>
 
         {/* Desktop Links */}
-        <div className="hidden lg:flex items-center gap-5 text-[13px] font-semibold text-black">
+        <div className="hidden lg:flex items-center lg:gap-4 xl:gap-5 text-[13px] font-semibold text-black">
           <a
             href="/"
             onClick={(e) => handleLinkClick(e, '/')}
@@ -138,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={(e) => handleLinkClick(e, '/tentang')}
                   className="text-[11px] font-semibold px-2 py-1.5 hover:bg-gray-50 rounded transition-colors text-black"
                 >
-                  Alqudwah
+                  Al-Qudwah
                 </a>
                 <a
                   href="/anggota"
@@ -193,6 +194,16 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             Store
           </a>
+          <a
+            href="/verifikasi"
+            onClick={(e) => handleLinkClick(e, '/verifikasi')}
+            onMouseEnter={() => onPrefetch('/verifikasi')}
+            className={`transition-colors whitespace-nowrap ${
+              currentRoute === '/verifikasi' ? 'text-[#f3a953]' : 'hover:text-[#f3a953]'
+            }`}
+          >
+            Verifikasi
+          </a>
         </div>
 
         {/* CTA Button + Mobile Drawer Toggle */}
@@ -230,6 +241,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 { label: 'Program', route: '/program' },
                 { label: 'Anggota', route: '/anggota' },
                 { label: 'Store', route: '/store' },
+                { label: 'Verifikasi', route: '/verifikasi' },
                 { label: 'Tentang Kami', route: '/tentang' },
               ] as Array<{ label: string; route: AppRoute }>
             ).map((item) => (

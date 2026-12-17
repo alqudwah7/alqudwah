@@ -57,12 +57,26 @@ export interface CartItem {
 
 export const INITIAL_UPDATES: UpdateItem[] = [
   {
-    id: 'upd-2026-01',
-    title: 'Website Resmi Alqudwah Generasi Baru Telah Rilis',
+    id: 'upd-2026-12-17',
+    title:
+      "Dalam rangka dzikir haul As-Syekh Muhammad Zaini Bin Abdul Ghani dan pelantikan kepengurusan untuk jam'iyah Al-Qudwah.",
     summary:
-      'Transformasi digital portal ALQUDWAH dengan navigasi instan, dukungan mode gelap, cache offline PWA, dan sistem notifikasi real-time.',
+      "Peringatan dzikir haul As-Syekh Muhammad Zaini Bin Abdul Ghani yang dirangkai dengan pelantikan resmi kepengurusan jam'iyah Al-Qudwah periode 2026 sebagai wujud khidmat dan penguatan amanah organisasi.",
     detail:
-      'Sebagai bagian dari ikhtiar dakwah dan pendidikan Ahlul Qurra Darullughah Waddawah, portal resmi Alqudwah kini hadir dengan performa aset yang dioptimalkan, keamanan data anggota yang ketat, serta kanal informasi langsung untuk santri, wali, dan masyarakat.',
+      "Jam'iyah Al-Qudwah (Ahlul Qurra' Darullughah Wadda'wah) menyelenggarakan majelis dzikir haul As-Syekh Muhammad Zaini Bin Abdul Ghani sekaligus pelantikan jajaran kepengurusan masa bakti 2026. Momentum ini menjadi doa bersama serta ikrar komitmen pengurus baru dalam mengembangkan pembinaan qari', tajwid bersanad, ilmu qira'at dan nagham, serta khidmat Qur'ani bagi santri dan masyarakat.",
+    category: 'Kegiatan',
+    dateLabel: '17 Des 2026',
+    createdAt: '2026-12-17T08:00:00.000Z',
+    imageWebp: '',
+    imageFallback: '',
+  },
+  {
+    id: 'upd-2026-01',
+    title: 'Website Resmi Al-Qudwah Generasi Baru Telah Rilis',
+    summary:
+      'Transformasi digital portal AL-QUDWAH dengan navigasi instan, dukungan mode gelap, cache offline PWA, dan sistem notifikasi real-time.',
+    detail:
+      'Sebagai bagian dari ikhtiar dakwah dan pendidikan Ahlul Qurra Darullughah Waddawah, portal resmi Al-Qudwah kini hadir dengan performa aset yang dioptimalkan, keamanan data anggota yang ketat, serta kanal informasi langsung untuk santri, wali, dan masyarakat.',
     category: 'Rilis',
     dateLabel: '10 Des 2026',
     createdAt: '2026-12-10T08:00:00.000Z',
@@ -97,7 +111,7 @@ export const INITIAL_UPDATES: UpdateItem[] = [
   },
   {
     id: 'upd-2026-04',
-    title: 'Musyawarah Kerja Pengurus Alqudwah Masa Bakti 2026',
+    title: 'Musyawarah Kerja Pengurus Al-Qudwah Masa Bakti 2026',
     summary:
       'Penetapan agenda pembinaan tahunan, publikasi karya ilmiah santri, dan penguatan jaringan alumni.',
     detail:
@@ -291,7 +305,7 @@ const CURATED_MEMBERS: Record<string, Record<'anggota' | 'pengurus', Omit<Member
 export const STORE_PRODUCTS: StoreProduct[] = [
   {
     id: 'prod-01',
-    name: 'Kaos Eksklusif Alqudwah Official Edition (Cream)',
+    name: 'Kaos Eksklusif Al-Qudwah Official Edition (Cream)',
     category: 'Edisi Khusus',
     price: 95000,
     originalPrice: 120000,
@@ -316,7 +330,7 @@ export const STORE_PRODUCTS: StoreProduct[] = [
   },
   {
     id: 'prod-03',
-    name: 'Kaos Harian Sand Cotton Minimalis Alqudwah',
+    name: 'Kaos Harian Sand Cotton Minimalis Al-Qudwah',
     category: 'T-Shirt',
     price: 85000,
     rating: 4.7,
@@ -438,7 +452,155 @@ export const OFFICIAL_DONATION_ACCOUNT = {
   whatsappConfirm: '6282228037315',
   whatsappDisplay: '+62 822-2803-7315',
   currentCampaign:
-    "Acara Hauliah KH. Zaini bin Abdul Ghani dan Pelantikan Kepengurusan Jam'iyyah Alqudwah",
+    "Acara Hauliah KH. Zaini bin Abdul Ghani dan Pelantikan Kepengurusan Jam'iyyah Al-Qudwah",
 } as const;
+
+export interface CertificateRecord {
+  code: string;
+  recipientName: string;
+  title: string;
+  category: string;
+  issuedAt: string;
+}
+
+export const CERTIFICATES_REGISTRY: CertificateRecord[] = [];
+
+export type CertificateVerificationResult =
+  | { status: 'verified'; normalizedCode: string; record: CertificateRecord }
+  | { status: 'pending_registry'; normalizedCode: string }
+  | { status: 'not_found'; normalizedCode: string };
+
+export function verifyCertificateCode(
+  rawCode: string,
+  registry: CertificateRecord[] = CERTIFICATES_REGISTRY
+): CertificateVerificationResult {
+  const normalizedCode = rawCode.trim().toUpperCase().replace(/\s+/g, '');
+  if (registry.length === 0) {
+    return { status: 'pending_registry', normalizedCode };
+  }
+  const match = registry.find(
+    (item) => item.code.trim().toUpperCase().replace(/\s+/g, '') === normalizedCode
+  );
+  if (match) {
+    return { status: 'verified', normalizedCode, record: match };
+  }
+  return { status: 'not_found', normalizedCode };
+}
+
+export interface UpdateDetailPoint {
+  tag: string;
+  heading: string;
+  description: string;
+}
+
+export interface UpdateDetailContent {
+  badgeLabel: string;
+  subtitle: string;
+  overviewParagraphs: string[];
+  stats: Array<{ value: string; label: string }>;
+  timelineTitle: string;
+  timelinePoints: UpdateDetailPoint[];
+  leftColumnTitle: string;
+  leftColumnBody: string;
+  rightColumnTitle: string;
+  rightColumnBody: string;
+}
+
+export function parseUpdateDetailId(cleanRoutePath: string): string | null {
+  if (!cleanRoutePath.startsWith('/update/')) return null;
+  const rest = cleanRoutePath.slice('/update/'.length).replace(/\/+$/, '');
+  if (!rest || rest.includes('/')) return null;
+  try {
+    return decodeURIComponent(rest);
+  } catch {
+    return rest;
+  }
+}
+
+export function getUpdateDetailContent(update: UpdateItem): UpdateDetailContent {
+  if (update.id === 'upd-2026-12-17') {
+    return {
+      badgeLabel: `${update.dateLabel} · ${update.category}`,
+      subtitle:
+        "Majelis Dzikir Haul As-Syekh Muhammad Zaini Bin Abdul Ghani & Pelantikan Kepengurusan Jam'iyah Al-Qudwah",
+      overviewParagraphs: [
+        "Jam'iyah Al-Qudwah (Ahlul Qurra' Darullughah Wadda'wah) menyelenggarakan majelis dzikir haul As-Syekh Muhammad Zaini Bin Abdul Ghani sekaligus pelantikan jajaran kepengurusan baru masa bakti 2026.",
+        "Kegiatan ini menjadi momentum spiritual untuk meneladani akhlak para ulama sekaligus meneguhkan ikrar khidmat para pengurus dalam mengembangkan pembinaan qari' Al-Qur'an yang fasih tajwid bersanad, mendalami ilmu qira'at serta nagham, dan menghidupkan adab Qur'ani.",
+      ],
+      stats: [
+        { value: '17 Des 2026', label: 'Tanggal Kegiatan' },
+        { value: '45 Pengurus', label: 'Dilantik Masa Bakti 2026' },
+        { value: '10 Divisi', label: 'Pembina hingga Tilawah' },
+      ],
+      timelineTitle: 'Rangkaian Agenda',
+      timelinePoints: [
+        {
+          tag: 'Pembukaan · Majelis Dzikir & Haul',
+          heading: 'Dzikir, Tahlil, dan Doa Haul Bersama',
+          description:
+            'Pembacaan ayat suci Al-Qur’an, dzikir bersama, dan doa haul untuk As-Syekh Muhammad Zaini Bin Abdul Ghani sebagai bentuk tawassul dan penghormatan kepada ulama.',
+        },
+        {
+          tag: 'Inti Acara · Pelantikan Resmi',
+          heading: 'Pengukuhan Kepengurusan Jam’iyah Al-Qudwah 2026',
+          description:
+            'Pembacaan ikrar amanah dan penyerahan mandat tugas kepada BPH serta seluruh koordinator divisi di bawah bimbingan Dewan Pembina.',
+        },
+        {
+          tag: 'Penutup · Khidmat & Silaturahmi',
+          heading: 'Arahan Pembina dan Doa Penutup',
+          description:
+            'Pengarahan visi pembinaan qari’, tajwid bersanad, qira’at, dan nagham selama satu periode ke depan disertai ramah tamah santri dan tamu undangan.',
+        },
+      ],
+      leftColumnTitle: 'Makna & Tujuan Kegiatan',
+      leftColumnBody:
+        'Memperkuat ikatan ruhani dengan para masayikh sekaligus menata barisan khidmat organisasi agar program pembinaan Al-Qur’an berjalan lebih tertib, istiqamah, dan memberi manfaat luas.',
+      rightColumnTitle: 'Informasi & Dokumentasi',
+      rightColumnBody:
+        'Dokumentasi foto dan arsip resmi kegiatan akan segera ditambahkan pada halaman ini setelah rangkaian acara selesai. Informasi donasi kegiatan tersedia pada halaman Donasi atau melalui WhatsApp resmi Al-Qudwah.',
+    };
+  }
+
+  return {
+    badgeLabel: `${update.dateLabel} · ${update.category}`,
+    subtitle: update.summary,
+    overviewParagraphs: [
+      update.detail,
+      'Program dan pembaruan ini merupakan bagian dari ikhtiar berkelanjutan Jam’iyah Al-Qudwah (Ahlul Qurra’ Darullughah Wadda’wah) dalam memajukan pembinaan qari’, tajwid bersanad, serta ilmu qira’at dan nagham.',
+    ],
+    stats: [
+      { value: update.dateLabel, label: 'Tanggal Rilis' },
+      { value: update.category, label: 'Kategori Update' },
+      { value: 'Al-Qudwah', label: 'Ahlul Qurra’ Dalwa' },
+    ],
+    timelineTitle: 'Poin Utama Pembaruan',
+    timelinePoints: [
+      {
+        tag: `Sorotan · ${update.category}`,
+        heading: update.title,
+        description: update.summary,
+      },
+      {
+        tag: 'Penjelasan Resmi',
+        heading: 'Uraian Pelaksanaan & Manfaat',
+        description: update.detail,
+      },
+      {
+        tag: 'Tindak Lanjut · Al-Qudwah',
+        heading: 'Keterbukaan Informasi Santri & Alumni',
+        description:
+          'Setiap perkembangan terbaru disiarkan melalui kanal Update resmi dan notifikasi portal agar mudah diakses oleh santri, wali santri, alumni, dan masyarakat.',
+      },
+    ],
+    leftColumnTitle: 'Fokus Pembinaan Al-Qudwah',
+    leftColumnBody:
+      'Mencetak generasi qari’ Al-Qur’an yang fasih tajwid bersanad, mendalami ilmu qira’at serta nagham, dan menghidupkan akhlak Qur’ani dalam khidmat kepada umat.',
+    rightColumnTitle: 'Akses Kanal Resmi',
+    rightColumnBody:
+      'Ikuti informasi lanjutan melalui menu Program, Anggota, Verifikasi Keaslian dokumen, maupun Hubungi Kami di halaman Tentang Kami.',
+  };
+}
+
 
 

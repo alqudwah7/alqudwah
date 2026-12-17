@@ -8,14 +8,15 @@ interface UpdatePageProps {
   updates: UpdateItem[];
   onPublishUpdateSuccess: (update: UpdateItem) => void;
   onOpenNotifications: () => void;
+  onOpenDetail: (updateId: string) => void;
 }
 
 export const UpdatePage: React.FC<UpdatePageProps> = ({
   updates,
   onPublishUpdateSuccess,
   onOpenNotifications,
+  onOpenDetail,
 }) => {
-  const [selectedUpdate, setSelectedUpdate] = useState<UpdateItem | null>(null);
   const [showAdminDrawer, setShowAdminDrawer] = useState(false);
 
   // Admin state for publishing live Web Push + SSE updates securely
@@ -150,7 +151,7 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
           <div className="justify-center items-center relative z-10 hidden md:flex">
             <img
               src={withBase('/optimized/logo.webp')}
-              alt="Logo ALQUDWAH"
+              alt="Logo AL-QUDWAH"
               width={350}
               height={350}
               loading="lazy"
@@ -167,7 +168,7 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
             Ringkasan
           </h2>
           <p className="text-base md:text-lg font-medium max-w-2xl text-white z-10 relative mb-7">
-            Dengan ini kami mempersembahkan Alqudwah kepada dunia luas
+            Dengan ini kami mempersembahkan Al-Qudwah kepada dunia luas
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 z-10 relative">
             <button
@@ -380,7 +381,7 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                     </p>
                     <button
                       type="button"
-                      onClick={() => setSelectedUpdate(item)}
+                      onClick={() => onOpenDetail(item.id)}
                       className="inline-block px-8 py-3 bg-[#fcd28f] text-black font-bold rounded-lg text-sm hover:opacity-90 transition-opacity"
                     >
                       Detail Update
@@ -400,12 +401,14 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                         }`}
                       />
                       <div className="absolute inset-0 bg-[#c4c4c4] rounded-[2rem] border-[3px] border-black overflow-hidden">
-                        <OptimizedImage
-                          webpSrc={item.imageWebp}
-                          fallbackSrc={item.imageFallback}
-                          alt={item.title}
-                          className="w-full h-full object-cover"
-                        />
+                        {(item.imageWebp || item.imageFallback) && (
+                          <OptimizedImage
+                            webpSrc={item.imageWebp}
+                            fallbackSrc={item.imageFallback}
+                            alt={item.title}
+                            className="w-full h-full object-cover"
+                          />
+                        )}
                       </div>
                     </div>
                   </div>
@@ -415,44 +418,6 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
           })}
         </section>
       </main>
-
-      {/* Update Detail Modal */}
-      {selectedUpdate && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Detail Update"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
-          onClick={() => setSelectedUpdate(null)}
-        >
-          <div
-            className="w-full max-w-lg rounded-[2rem] bg-white p-8 border border-gray-100 shadow-2xl space-y-4"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <span className="inline-block bg-[#fcd28f] text-black text-[11px] font-bold px-3 py-1 rounded-md mb-2">
-                  {selectedUpdate.dateLabel} · {selectedUpdate.category}
-                </span>
-                <h3 className="text-xl font-black text-black leading-snug">
-                  {selectedUpdate.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedUpdate(null)}
-                aria-label="Tutup detail update"
-                className="p-2 rounded-full hover:bg-gray-100 text-black"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-            <p className="text-sm text-gray-700 leading-relaxed">
-              {selectedUpdate.detail}
-            </p>
-          </div>
-        </div>
-      )}
     </div>
   );
 };

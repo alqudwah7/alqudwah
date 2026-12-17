@@ -9,6 +9,7 @@ import { useRealtimeNotifications } from './hooks/useRealtimeNotifications';
 import {
   INITIAL_UPDATES,
   addToCartItems,
+  parseUpdateDetailId,
   updateCartQuantity,
   type CartItem,
   type UpdateItem,
@@ -16,6 +17,8 @@ import {
 import { stripBase, toAppHref } from './utils/paths';
 
 const loadUpdatePage = () => import('./pages/UpdatePage').then((m) => ({ default: m.UpdatePage }));
+const loadUpdateDetailPage = () =>
+  import('./pages/UpdateDetailPage').then((m) => ({ default: m.UpdateDetailPage }));
 const loadProgramPage = () => import('./pages/ProgramPage').then((m) => ({ default: m.ProgramPage }));
 const loadMembersPage = () => import('./pages/MembersPage').then((m) => ({ default: m.MembersPage }));
 const loadStorePage = () => import('./pages/StorePage').then((m) => ({ default: m.StorePage }));
@@ -23,13 +26,17 @@ const loadDonatePage = () =>
   import('./pages/DonateAndAboutPage').then((m) => ({ default: m.DonatePage }));
 const loadAboutPage = () =>
   import('./pages/DonateAndAboutPage').then((m) => ({ default: m.AboutPage }));
+const loadVerifyPage = () =>
+  import('./pages/VerifyPage').then((m) => ({ default: m.VerifyPage }));
 
 const UpdatePage = lazy(loadUpdatePage);
+const UpdateDetailPage = lazy(loadUpdateDetailPage);
 const ProgramPage = lazy(loadProgramPage);
 const MembersPage = lazy(loadMembersPage);
 const StorePage = lazy(loadStorePage);
 const DonatePage = lazy(loadDonatePage);
 const AboutPage = lazy(loadAboutPage);
+const VerifyPage = lazy(loadVerifyPage);
 
 const PREFETCHERS: Record<AppRoute, () => Promise<unknown>> = {
   '/': () => Promise.resolve(),
@@ -37,6 +44,7 @@ const PREFETCHERS: Record<AppRoute, () => Promise<unknown>> = {
   '/program': loadProgramPage,
   '/anggota': loadMembersPage,
   '/store': loadStorePage,
+  '/verifikasi': loadVerifyPage,
   '/donasi': loadDonatePage,
   '/tentang': loadAboutPage,
 };
@@ -49,6 +57,7 @@ function parseRoute(pathname: string): AppRoute {
     clean === '/program' ||
     clean === '/anggota' ||
     clean === '/store' ||
+    clean === '/verifikasi' ||
     clean === '/donasi' ||
     clean === '/tentang'
   ) {
@@ -57,9 +66,21 @@ function parseRoute(pathname: string): AppRoute {
   return '/';
 }
 
+function parseRouteState(pathname: string): { route: AppRoute; updateId: string | null } {
+  const clean = stripBase(pathname);
+  const detailId = parseUpdateDetailId(clean);
+  if (detailId) {
+    return { route: '/update', updateId: detailId };
+  }
+  return { route: parseRoute(pathname), updateId: null };
+}
+
 export default function App() {
   const [route, setRoute] = useState<AppRoute>(() =>
-    typeof window !== 'undefined' ? parseRoute(window.location.pathname) : '/'
+    typeof window !== 'undefined' ? parseRouteState(window.location.pathname).route : '/'
+  );
+  const [selectedUpdateId, setSelectedUpdateId] = useState<string | null>(() =>
+    typeof window !== 'undefined' ? parseRouteState(window.location.pathname).updateId : null
   );
   const [updates, setUpdates] = useState<UpdateItem[]>(INITIAL_UPDATES);
   const [notifOpen, setNotifOpen] = useState(false);
@@ -69,8 +90,21 @@ export default function App() {
 
   const navigate = useCallback((nextRoute: AppRoute) => {
     setRoute(nextRoute);
+    setSelectedUpdateId(null);
     if (typeof window !== 'undefined') {
       const targetUrl = toAppHref(nextRoute);
+      if (window.location.pathname !== targetUrl) {
+        window.history.pushState({}, '', targetUrl);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }, []);
+
+  const openUpdateDetail = useCallback((updateId: string) => {
+    setRoute('/update');
+    setSelectedUpdateId(updateId);
+    if (typeof window !== 'undefined') {
+      const targetUrl = toAppHref(`/update/${encodeURIComponent(updateId)}`);
       if (window.location.pathname !== targetUrl) {
         window.history.pushState({}, '', targetUrl);
       }
@@ -85,7 +119,9 @@ export default function App() {
   // Browser back/forward SPA navigation
   useEffect(() => {
     const onPopState = () => {
-      setRoute(parseRoute(window.location.pathname));
+      const next = parseRouteState(window.location.pathname);
+      setRoute(next.route);
+      setSelectedUpdateId(next.updateId);
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -99,6 +135,7 @@ export default function App() {
     const preloadAll = () => {
       loadProgramPage();
       loadUpdatePage();
+      loadUpdateDetailPage();
       loadMembersPage();
       loadStorePage();
     };
@@ -195,8 +232,9 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => {
+                    const targetId = liveToast.id;
                     setLiveToast(null);
-                    navigate('/update');
+                    openUpdateDetail(targetId);
                   }}
                   className="mt-1.5 text-[11px] font-bold text-[#b45309] hover:underline"
                 >
@@ -218,7 +256,7 @@ export default function App() {
         <div className="flex-1">
           <AnimatePresence mode="wait">
             <motion.div
-              key={route}
+              key={`${route}:${selectedUpdateId ?? ''}`}
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -233,6 +271,7 @@ export default function App() {
                     setNotifOpen(true);
                     markAllRead();
                   }}
+                  onOpenUpdateDetail={openUpdateDetail}
                 />
               ) : (
                 <Suspense
@@ -247,16 +286,24 @@ export default function App() {
                     </div>
                   }
                 >
-                  {route === '/update' && (
-                    <UpdatePage
-                      updates={updates}
-                      onPublishUpdateSuccess={handleIncomingLiveUpdate}
-                      onOpenNotifications={() => {
-                        setNotifOpen(true);
-                        markAllRead();
-                      }}
-                    />
-                  )}
+                  {route === '/update' &&
+                    (selectedUpdateId ? (
+                      <UpdateDetailPage
+                        update={updates.find((u) => u.id === selectedUpdateId) ?? updates[0]}
+                        onBack={() => navigate('/update')}
+                        onNavigate={navigate}
+                      />
+                    ) : (
+                      <UpdatePage
+                        updates={updates}
+                        onPublishUpdateSuccess={handleIncomingLiveUpdate}
+                        onOpenNotifications={() => {
+                          setNotifOpen(true);
+                          markAllRead();
+                        }}
+                        onOpenDetail={openUpdateDetail}
+                      />
+                    ))}
                   {route === '/program' && <ProgramPage />}
                   {route === '/anggota' && <MembersPage />}
                   {route === '/store' && (
@@ -265,6 +312,7 @@ export default function App() {
                       onOpenCart={() => setCartOpen(true)}
                     />
                   )}
+                  {route === '/verifikasi' && <VerifyPage />}
                   {route === '/donasi' && <DonatePage />}
                   {route === '/tentang' && <AboutPage />}
                 </Suspense>

@@ -22,7 +22,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <div className="w-9 h-9 rounded-full bg-white flex items-center justify-center overflow-hidden p-0.5">
               <img
                 src={withBase('/optimized/logo-sm.webp')}
-                alt="Logo ALQUDWAH"
+                alt="Logo AL-QUDWAH"
                 width={36}
                 height={36}
                 loading="lazy"

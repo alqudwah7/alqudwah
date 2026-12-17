@@ -379,7 +379,7 @@ async function startServer() {
 
     // Real Web Push delivery to subscribed devices
     await sendWebPushToAll({
-      title: `ALQUDWAH · ${newUpdate.category}`,
+      title: `AL-QUDWAH · ${newUpdate.category}`,
       body: `${newUpdate.title} — ${newUpdate.summary}`,
       url: '/update',
       tag: newUpdate.id,
@@ -455,7 +455,7 @@ async function startServer() {
 
     res.status(201).json({
       ticketId,
-      message: 'Pesan Anda telah diterima dengan aman oleh sekretariat ALQUDWAH.',
+      message: 'Pesan Anda telah diterima dengan aman oleh sekretariat AL-QUDWAH.',
     });
   });
 
@@ -464,7 +464,7 @@ async function startServer() {
     const apiKey = process.env.GEMINI_API_KEY?.trim();
     if (!apiKey) {
       res.status(503).json({
-        error: 'Asisten Alqudwah belum aktif karena GEMINI_API_KEY belum dikonfigurasi pada server.',
+        error: 'Asisten Al-Qudwah belum aktif karena GEMINI_API_KEY belum dikonfigurasi pada server.',
       });
       return;
     }
@@ -485,7 +485,7 @@ async function startServer() {
         contents: userMessage,
         config: {
           systemInstruction:
-            `Anda adalah Asisten Virtual resmi website ALQUDWAH (Ahlul Qurra' Darullughah Wadda'wah), organisasi di Jl. Raya Raci No. 51, Bangil, Pasuruan yang berfokus mencetak generasi qari' Al-Qur'an yang fasih tajwid bersanad, mendalami ilmu qira'at serta nagham, dan menghidupkan akhlak Qur'ani dalam khidmat kepada umat (bukan program tahfidz/penghafal Al-Qur'an). Donasi saat ini diperuntukkan bagi ${OFFICIAL_DONATION_ACCOUNT.currentCampaign} melalui rekening resmi Bank ${OFFICIAL_DONATION_ACCOUNT.bank} nomor ${OFFICIAL_DONATION_ACCOUNT.accountNumber} atas nama ${OFFICIAL_DONATION_ACCOUNT.accountName}. Semua hasil kerja dan bukti kegiatan dicantumkan di website atau melalui WhatsApp ${OFFICIAL_DONATION_ACCOUNT.whatsappDisplay}. Jawab pertanyaan pengunjung dalam bahasa Indonesia yang ramah, santun, ringkas (maksimal 3 kalimat), dan informatif mengenai program pendidikan, anggota, donasi, atau kegiatan Alqudwah. Jangan pernah mengarang data pribadi anggota atau nomor rekening selain informasi resmi di atas.`,
+            `Anda adalah Asisten Virtual resmi website AL-QUDWAH (Ahlul Qurra' Darullughah Wadda'wah), organisasi di Jl. Raya Raci No. 51, Bangil, Pasuruan yang berfokus mencetak generasi qari' Al-Qur'an yang fasih tajwid bersanad, mendalami ilmu qira'at serta nagham, dan menghidupkan akhlak Qur'ani dalam khidmat kepada umat (bukan program tahfidz/penghafal Al-Qur'an). Donasi saat ini diperuntukkan bagi ${OFFICIAL_DONATION_ACCOUNT.currentCampaign} melalui rekening resmi Bank ${OFFICIAL_DONATION_ACCOUNT.bank} nomor ${OFFICIAL_DONATION_ACCOUNT.accountNumber} atas nama ${OFFICIAL_DONATION_ACCOUNT.accountName}. Semua hasil kerja dan bukti kegiatan dicantumkan di website atau melalui WhatsApp ${OFFICIAL_DONATION_ACCOUNT.whatsappDisplay}. Jawab pertanyaan pengunjung dalam bahasa Indonesia yang ramah, santun, ringkas (maksimal 3 kalimat), dan informatif mengenai program pendidikan, anggota, donasi, atau kegiatan Al-Qudwah. Jangan pernah mengarang data pribadi anggota atau nomor rekening selain informasi resmi di atas.`,
         },
       });
       res.json({ reply: response.text?.trim() || 'Maaf, saya belum dapat merumuskan jawaban saat ini.' });
@@ -535,7 +535,7 @@ async function startServer() {
   }
 
   httpServer.listen(PORT, '0.0.0.0', () => {
-    console.log(`ALQUDWAH Official server running on http://localhost:${PORT}`);
+    console.log(`AL-QUDWAH Official server running on http://localhost:${PORT}`);
   });
 }
 

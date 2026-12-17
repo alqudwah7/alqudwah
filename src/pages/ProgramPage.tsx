@@ -40,7 +40,7 @@ export const ProgramPage: React.FC = () => {
           </div>
 
           <h1 className="text-4xl md:text-[54px] font-black text-black leading-[1.1] tracking-tight mb-4">
-            Program Unggulan <span className="text-brand-orange">Alqudwah</span>
+            Program Unggulan <span className="text-brand-orange">Al-Qudwah</span>
           </h1>
           <p className="text-black font-normal text-[15px] md:text-base max-w-lg leading-[1.6]">
             Pilihan kurikulum dan aktivitas pembinaan Qur&apos;ani yang terstruktur secara harian,

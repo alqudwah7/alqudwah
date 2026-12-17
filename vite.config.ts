@@ -25,9 +25,8 @@ export default defineConfig(() => {
         transformIndexHtml(html: string): string {
           if (base === '/') return html;
           return html
-            .replace('href="/apple-touch-icon.png"', `href="${base}apple-touch-icon.png"`)
             .replaceAll('href="/logo.png"', `href="${base}logo.png"`)
-            .replace('href="/optimized/logo-sm.webp"', `href="${base}optimized/logo-sm.webp"`);
+            .replaceAll('content="/logo.png"', `content="${base}logo.png"`);
         },
       },
       VitePWA({
@@ -35,10 +34,10 @@ export default defineConfig(() => {
         includeAssets: ['logo.png', 'apple-touch-icon.png', 'push-sw.js'],
         manifest: {
           id: base,
-          name: 'ALQUDWAH Official — Ahlul Qurra Darullughah Waddawah',
-          short_name: 'ALQUDWAH',
+          name: 'AL-QUDWAH Official — Ahlul Qurra Darullughah Waddawah',
+          short_name: 'AL-QUDWAH',
           description:
-            "Portal resmi organisasi publik ALQUDWAH (Ahlul Qurra' Darullughah Wadda'wah).",
+            "Portal resmi organisasi publik AL-QUDWAH (Ahlul Qurra' Darullughah Wadda'wah).",
           theme_color: '#f3a953',
           background_color: '#fcfaf7',
           display: 'standalone',

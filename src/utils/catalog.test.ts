@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  INITIAL_UPDATES,
   PROGRAMS_DATA,
   STORE_PRODUCTS,
   OFFICIAL_DONATION_ACCOUNT,
@@ -10,6 +11,9 @@ import {
   updateCartQuantity,
   calculateCartSummary,
   formatRupiah,
+  verifyCertificateCode,
+  parseUpdateDetailId,
+  getUpdateDetailContent,
 } from './catalog';
 
 test('filterProgramsByCategory returns all or filtered subset cleanly', () => {
@@ -86,6 +90,61 @@ test('catalog focuses on qari, tilawah, qiraat, and nagham without tahfidz/pengh
   for (const member of [...anggota2026, ...anggota2024]) {
     assert.equal(forbidden.test(`${member.role} ${member.division}`), false, member.id);
   }
+  assert.match(OFFICIAL_DONATION_ACCOUNT.currentCampaign, /Al-Qudwah/);
+  for (const prod of STORE_PRODUCTS) {
+    assert.equal(/\bAlqudwah\b/i.test(prod.name), false, prod.id);
+  }
+  for (const upd of INITIAL_UPDATES) {
+    assert.equal(forbidden.test(`${upd.title} ${upd.summary} ${upd.detail}`), false, upd.id);
+    assert.equal(/\bAlqudwah\b/i.test(`${upd.title} ${upd.summary} ${upd.detail}`), false, upd.id);
+  }
+  assert.equal(INITIAL_UPDATES[0].dateLabel, '17 Des 2026');
+  assert.equal(
+    INITIAL_UPDATES[0].title,
+    "Dalam rangka dzikir haul As-Syekh Muhammad Zaini Bin Abdul Ghani dan pelantikan kepengurusan untuk jam'iyah Al-Qudwah."
+  );
+  assert.equal(INITIAL_UPDATES[0].imageWebp, '');
+  assert.equal(INITIAL_UPDATES[0].imageFallback, '');
 });
+
+test('verifyCertificateCode handles empty registry, normalized match, and unknown code', () => {
+  const emptyRes = verifyCertificateCode('aq-2026-001', []);
+  assert.equal(emptyRes.status, 'pending_registry');
+  assert.equal(emptyRes.normalizedCode, 'AQ-2026-001');
+
+  const sampleRegistry = [
+    {
+      code: 'AQ-2026-001',
+      recipientName: 'Muhammad Kamil Al-Batawi',
+      title: 'Syahadah Pelantikan Pengurus',
+      category: 'Sertifikat',
+      issuedAt: 'Desember 2026',
+    },
+  ];
+  const okRes = verifyCertificateCode(' aq-2026-001 ', sampleRegistry);
+  assert.equal(okRes.status, 'verified');
+  if (okRes.status === 'verified') {
+    assert.equal(okRes.record.recipientName, 'Muhammad Kamil Al-Batawi');
+  }
+
+  const missingRes = verifyCertificateCode('AQ-UNKNOWN', sampleRegistry);
+  assert.equal(missingRes.status, 'not_found');
+});
+
+test('parseUpdateDetailId and getUpdateDetailContent handle update detail routes cleanly', () => {
+  assert.equal(parseUpdateDetailId('/update'), null);
+  assert.equal(parseUpdateDetailId('/update/upd-2026-12-17'), 'upd-2026-12-17');
+  assert.equal(parseUpdateDetailId('/update/upd-2026-01/'), 'upd-2026-01');
+  assert.equal(parseUpdateDetailId('/update/a/b'), null);
+
+  const haulDetail = getUpdateDetailContent(INITIAL_UPDATES[0]);
+  assert.match(haulDetail.subtitle, /Haul As-Syekh Muhammad Zaini Bin Abdul Ghani/i);
+  assert.equal(haulDetail.timelinePoints.length, 3);
+  assert.equal(haulDetail.stats.length, 3);
+
+  const releaseDetail = getUpdateDetailContent(INITIAL_UPDATES[1]);
+  assert.equal(releaseDetail.timelinePoints.length, 3);
+});
+
 
 

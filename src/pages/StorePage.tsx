@@ -43,7 +43,7 @@ export const StorePage: React.FC<StorePageProps> = ({ onAddToCart, onOpenCart })
           </div>
 
           <h1 className="text-4xl md:text-[54px] font-black text-black leading-[1.1] tracking-tight mb-4">
-            Produk Unggulan <span className="text-brand-orange">Alqudwah</span>
+            Produk Unggulan <span className="text-brand-orange">Al-Qudwah</span>
           </h1>
           <p className="text-black font-normal text-[15px] md:text-base max-w-lg leading-[1.6]">
             Karya kami berharga, tapi harga tak selamanya karya.
@@ -70,7 +70,7 @@ export const StorePage: React.FC<StorePageProps> = ({ onAddToCart, onOpenCart })
                 TShirt
               </h2>
               <p className="text-black text-xs md:text-sm text-center font-medium">
-                Produk Kaos TShirt dari Alqudwah
+                Produk Kaos TShirt dari Al-Qudwah
               </p>
             </div>
 

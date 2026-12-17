@@ -59,7 +59,7 @@ export const MembersPage: React.FC = () => {
             </div>
 
             <h1 className="text-5xl md:text-[54px] font-black text-black leading-[1.1] tracking-tight">
-              Alqudwah
+              Al-Qudwah
               <br />
               <span className="text-brand-orange">Members</span>
               <br />
@@ -90,7 +90,7 @@ export const MembersPage: React.FC = () => {
           <div className="justify-center items-center relative z-10 hidden md:flex">
             <img
               src={withBase('/optimized/logo.webp')}
-              alt="Logo ALQUDWAH"
+              alt="Logo AL-QUDWAH"
               width={350}
               height={350}
               loading="lazy"
@@ -169,7 +169,7 @@ export const MembersPage: React.FC = () => {
                 Daftar {selectedRole === 'anggota' ? 'Anggota' : 'Pengurus'} ({selectedYear})
               </h2>
               <p className="text-gray-500 text-sm font-medium">
-                Profil &amp; data kepengurusan resmi Alqudwah pada tahun {selectedYear}.
+                Profil &amp; data kepengurusan resmi Al-Qudwah pada tahun {selectedYear}.
               </p>
             </div>
 
@@ -261,7 +261,7 @@ export const MembersPage: React.FC = () => {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label="Penjelasan Alqudwah Members"
+          aria-label="Penjelasan Al-Qudwah Members"
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
           onClick={() => setShowExplanationModal(false)}
         >
@@ -271,7 +271,7 @@ export const MembersPage: React.FC = () => {
           >
             <div className="flex items-start justify-between gap-4">
               <h3 className="text-xl font-black text-black">
-                Tentang Direktori Alqudwah Members
+                Tentang Direktori Al-Qudwah Members
               </h3>
               <button
                 type="button"
@@ -283,7 +283,7 @@ export const MembersPage: React.FC = () => {
               </button>
             </div>
             <p className="text-sm text-gray-700 leading-relaxed">
-              Setiap generasi pengurus dan anggota ALQUDWAH tercatat sebagai rekam jejak khidmat
+              Setiap generasi pengurus dan anggota AL-QUDWAH tercatat sebagai rekam jejak khidmat
               organisasi. Demi perlindungan privasi dan keamanan data publik, portal hanya
               menampilkan nama, jabatan resmi, dan bidang amanah tanpa nomor kontak atau alamat
               pribadi.
