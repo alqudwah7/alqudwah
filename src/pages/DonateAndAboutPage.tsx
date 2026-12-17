@@ -285,9 +285,9 @@ export const AboutPage: React.FC = () => {
                 Pasuruan.
               </p>
               <p className="text-sm sm:text-[15.5px] text-white/90">
-                Fokus utama Alqudwah ialah mencetak generasi qari&apos; dan penghafal
-                Al-Qur&apos;an yang fasih tajwid bersanad, mendalami ilmu qira&apos;at serta
-                nagham, dan menghidupkan akhlak Qur&apos;ani dalam khidmat kepada umat.
+                Fokus utama Alqudwah ialah mencetak generasi qari&apos; Al-Qur&apos;an yang fasih
+                tajwid bersanad, mendalami ilmu qira&apos;at serta nagham, dan menghidupkan akhlak
+                Qur&apos;ani dalam khidmat kepada umat.
               </p>
               <div className="grid sm:grid-cols-3 gap-4 pt-2">
                 <div className="bg-black/15 rounded-2xl p-4 border border-white/10">
@@ -322,8 +322,9 @@ export const AboutPage: React.FC = () => {
                     Pembentukan Halaqah Ahlul Qurra&apos;
                   </h3>
                   <p className="text-xs sm:text-sm text-white/85 leading-relaxed">
-                    Dimulai dari majelis setoran hafalan dan pembinaan tajwid bersama asatidz di
-                    Darullughah Wadda&apos;wah untuk menstandardisasi bacaan bersanad para santri.
+                    Dimulai dari majelis talaqqi tilawah, pembinaan tajwid, serta pendalaman nagham
+                    bersama asatidz di Darullughah Wadda&apos;wah untuk menstandardisasi bacaan
+                    bersanad para santri.
                   </p>
                 </div>
                 <div>
@@ -364,9 +365,9 @@ export const AboutPage: React.FC = () => {
               <div className="space-y-3">
                 <h3 className="text-lg font-black text-[#f3a953]">Visi &amp; Misi Lembaga</h3>
                 <p className="text-xs sm:text-sm text-white/90 leading-relaxed">
-                  Menjaga kemurnian bacaan dan hafalan Al-Qur&apos;an dengan sanad yang muttashil,
-                  membina adab thalabul ilmi, serta menghadirkan manfaat nyata di tengah
-                  masyarakat sekitar Raci dan Nusantara.
+                  Menjaga kemurnian bacaan Al-Qur&apos;an dengan sanad yang muttashil, mendalami
+                  ilmu qira&apos;at serta nagham, membina adab thalabul ilmi, dan menghadirkan
+                  manfaat nyata di tengah masyarakat sekitar Raci dan Nusantara.
                 </p>
               </div>
               <div className="space-y-3">

@@ -76,4 +76,16 @@ test('OFFICIAL_DONATION_ACCOUNT holds official BRI donation account details', ()
   assert.match(OFFICIAL_DONATION_ACCOUNT.currentCampaign, /Hauliah KH\. Zaini bin Abdul Ghani/i);
 });
 
+test('catalog focuses on qari, tilawah, qiraat, and nagham without tahfidz/penghafal terms', () => {
+  const forbidden = /\b(tahfidz|penghafal|hafalan|hifdzil|hifzh|30 juz|khataman)\b/i;
+  for (const prog of PROGRAMS_DATA) {
+    assert.equal(forbidden.test(`${prog.title} ${prog.summary}`), false, prog.id);
+  }
+  const anggota2026 = getMembersForYearAndRole('2026', 'anggota');
+  const anggota2024 = getMembersForYearAndRole('2024', 'anggota');
+  for (const member of [...anggota2026, ...anggota2024]) {
+    assert.equal(forbidden.test(`${member.role} ${member.division}`), false, member.id);
+  }
+});
+
 

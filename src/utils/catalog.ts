@@ -71,11 +71,11 @@ export const INITIAL_UPDATES: UpdateItem[] = [
   },
   {
     id: 'upd-2026-02',
-    title: 'Wisuda & Tasmi Kubro Juz 30 dan Tilawah Bersanad',
+    title: 'Wisuda & Imtihan Tilawah serta Tahsin Bersanad',
     summary:
-      'Sebanyak 42 anggota menyelesaikan setoran hafalan dan tahsin bersanad di Aula Utama Dalwa, Bangil.',
+      'Sebanyak 42 anggota menyelesaikan ujian talaqqi tilawah, tahsin, dan tajwid bersanad di Aula Utama Dalwa, Bangil.',
     detail:
-      'Kegiatan Tasmi Kubro dipimpin langsung oleh dewan pembina Ahlul Qurra dengan penilaian makhraj, tajwid, dan kelancaran hafalan di hadapan asatidz dan wali santri.',
+      'Kegiatan Imtihan Tilawah dipimpin langsung oleh dewan pembina Ahlul Qurra dengan penilaian makhraj, tajwid bersanad, serta penerapan nagham dan qiraat di hadapan asatidz dan wali santri.',
     category: 'Prestasi',
     dateLabel: '24 Nov 2026',
     createdAt: '2026-11-24T09:30:00.000Z',
@@ -101,7 +101,7 @@ export const INITIAL_UPDATES: UpdateItem[] = [
     summary:
       'Penetapan agenda pembinaan tahunan, publikasi karya ilmiah santri, dan penguatan jaringan alumni.',
     detail:
-      'Musyawarah kerja merumuskan empat pilar program: Tahfidz & Tahsin, Kajian Keilmuan, Sosial Kemasyarakatan, serta Media & Publikasi Dakwah.',
+      'Musyawarah kerja merumuskan empat pilar program: Tilawah & Tahsin Bersanad, Kajian Qiraat & Nagham, Sosial Kemasyarakatan, serta Media & Publikasi Dakwah.',
     category: 'Pengumuman',
     dateLabel: '18 Okt 2026',
     createdAt: '2026-10-18T10:00:00.000Z',
@@ -113,11 +113,11 @@ export const INITIAL_UPDATES: UpdateItem[] = [
 export const PROGRAMS_DATA: ProgramItem[] = [
   {
     id: 'prog-harian',
-    title: 'Halaqah Tahfidz & Murojaah Harian',
+    title: 'Halaqah Tilawah & Tahsin Harian',
     category: 'Harian',
     schedule: 'Setiap Hari · Ba’da Subuh & Ashar',
     summary:
-      'Setoran hafalan Al-Qur’an terstruktur bersama 12 pembina bersanad untuk menjaga ketepatan makhraj dan kekuatan hafalan.',
+      'Latihan talaqqi tilawah dan tahsin Al-Qur’an terstruktur bersama 12 pembina bersanad untuk menjaga ketepatan makhraj dan kefasihan tajwid.',
     mentorCount: 12,
     imageWebp: '/optimized/program_tahfidz_1796168652016.webp',
     imageFallback: '/src/assets/images/program_tahfidz_1796168652016.jpg',
@@ -136,11 +136,11 @@ export const PROGRAMS_DATA: ProgramItem[] = [
   },
   {
     id: 'prog-bulanan',
-    title: 'Khataman Kubro & Evaluasi Sanad Bulanan',
+    title: 'Majelis Tilawah Kubro & Evaluasi Sanad Bulanan',
     category: 'Bulanan',
     schedule: 'Ahad Akhir Bulan · 08:00 WIB',
     summary:
-      'Majelis khataman 30 juz berjamaah dilanjutkan evaluasi pencapaian empat jenjang pembina dan penguatan adab Qur’ani.',
+      'Majelis tilawah Al-Qur’an mujawwad berjamaah dilanjutkan evaluasi kefasihan tajwid bersanad dan penguatan adab Qur’ani.',
     mentorCount: 8,
     imageWebp: '/optimized/update_milestone_1796168653659.webp',
     imageFallback: '/src/assets/images/update_milestone_1796168653659.jpg',
@@ -151,7 +151,7 @@ export const PROGRAMS_DATA: ProgramItem[] = [
     category: 'Event',
     schedule: 'Insidental · Semesteran',
     summary:
-      'Ajang musabaqah tilawatil Qur’an, hifdzil Qur’an, serta seminar keislaman terbuka bagi pelajar dan masyarakat umum.',
+      'Ajang musabaqah tilawatil Qur’an, seni nagham dan qiraat, serta seminar keislaman terbuka bagi pelajar dan masyarakat umum.',
     mentorCount: 12,
     imageWebp: '/optimized/hero_alqudwah_santri_1796168651198.webp',
     imageFallback: '/src/assets/images/hero_alqudwah_santri_1796168651198.jpg',
@@ -159,11 +159,11 @@ export const PROGRAMS_DATA: ProgramItem[] = [
   },
   {
     id: 'prog-tahunan',
-    title: 'Haflah Takhrij & Karantina Ramadhan',
+    title: 'Haflah Sanad & Daurah Qiraat Ramadhan',
     category: 'Tahunan',
     schedule: 'Bulan Ramadhan & Akhir Tahun Ajaran',
     summary:
-      'Karantina intensif penguatan hafalan selama Ramadhan dan penganugerahan syahadah sanad pada Haflah Takhrij.',
+      'Daurah intensif pendalaman tajwid bersanad dan qiraat selama Ramadhan serta penganugerahan syahadah sanad.',
     mentorCount: 12,
     imageWebp: '/optimized/program_tahfidz_1796168652016.webp',
     imageFallback: '/src/assets/images/program_tahfidz_1796168652016.jpg',
@@ -214,7 +214,7 @@ const CURATED_MEMBERS: Record<string, Record<'anggota' | 'pengurus', Omit<Member
   },
   '2026': {
     anggota: [
-      { id: '26-a1', name: 'Muhammad Farhan', role: 'Anggota Berprestasi', division: 'Halaqah Tahfidz 30 Juz', initials: 'MF', accentHex: '#3c2a2a' },
+      { id: '26-a1', name: 'Muhammad Farhan', role: 'Anggota Berprestasi', division: 'Divisi Tilawah Bersanad', initials: 'MF', accentHex: '#3c2a2a' },
       { id: '26-a2', name: 'Zaki Al-Mubarok', role: 'Anggota Aktif', division: 'Divisi Qiraat & Nagham', initials: 'ZM', accentHex: '#9a3412' },
       { id: '26-a3', name: 'Imam Syafi’i', role: 'Anggota Aktif', division: 'Divisi Kajian Kitab', initials: 'IS', accentHex: '#78350f' },
       { id: '26-a4', name: 'Naufal Ridho', role: 'Anggota Aktif', division: 'Divisi Publikasi Digital', initials: 'NR', accentHex: '#14532d' },
@@ -364,7 +364,7 @@ export function getMembersForYearAndRole(
   const label = role === 'anggota' ? 'Anggota' : 'Pengurus';
   const divisions =
     role === 'anggota'
-      ? ['Divisi Tahfidz', 'Divisi Tilawah', 'Divisi Kajian', 'Divisi Pengabdian']
+      ? ['Divisi Tajwid', 'Divisi Tilawah', 'Divisi Qiraat & Nagham', 'Divisi Pengabdian']
       : ['Dewan Ketua', 'Sekretariat', 'Bendahara', 'Koordinator Halaqah'];
   const accents = ['#3c2a2a', '#9a3412', '#78350f', '#14532d'];
 

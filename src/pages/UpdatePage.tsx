@@ -257,7 +257,7 @@ export const UpdatePage: React.FC<UpdatePageProps> = ({
                         maxLength={120}
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
-                        placeholder="Contoh: Jadwal Karantina Tahfidz 2026"
+                        placeholder="Contoh: Jadwal Pembinaan Tilawah & Nagham 2026"
                         className="w-full px-3.5 py-2 rounded-xl bg-gray-50 border border-gray-200 text-sm text-black"
                       />
                     </div>

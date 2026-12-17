@@ -153,6 +153,11 @@ export default defineConfig(() => {
           if (fs.existsSync(indexHtml)) {
             fs.copyFileSync(indexHtml, notFoundHtml);
           }
+          const cnameSrc = path.resolve(import.meta.dirname, 'CNAME');
+          const cnameDest = path.join(distDir, 'CNAME');
+          if (fs.existsSync(cnameSrc) && fs.existsSync(distDir)) {
+            fs.copyFileSync(cnameSrc, cnameDest);
+          }
         },
       },
     ],

@@ -293,8 +293,9 @@ export const HomePage: React.FC<HomePageProps> = ({
             </h2>
             <p className="text-[15px] md:text-[17px] text-black font-medium leading-[1.6]">
               ALQUDWAH (Ahlul Qurra&apos; Darullughah Wadda&apos;wah) adalah wadah pembinaan
-              tahfidz, tajwid bersanad, kajian keilmuan, dan pengabdian santri yang berpusat di
-              Bangil, Pasuruan untuk melahirkan generasi Qur&apos;ani yang berakhlak mulia.
+              qari&apos;, tajwid bersanad, ilmu qira&apos;at serta nagham, dan pengabdian santri
+              yang berpusat di Bangil, Pasuruan untuk menghidupkan akhlak Qur&apos;ani dalam
+              khidmat kepada umat.
             </p>
           </div>
         </section>
