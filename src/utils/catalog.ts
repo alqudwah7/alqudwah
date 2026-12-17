@@ -602,5 +602,46 @@ export function getUpdateDetailContent(update: UpdateItem): UpdateDetailContent 
   };
 }
 
+export interface MemberProfileDetails {
+  categoryLabel: string;
+  periodLabel: string;
+  focusArea: string;
+  description: string;
+}
+
+const DIVISION_DESCRIPTIONS: Array<[RegExp, string]> = [
+  [/^Pembina/i, 'Memberikan arahan keilmuan, pembinaan akhlak Qur’ani, serta pengawasan jalannya program organisasi Al-Qudwah.'],
+  [/^BPH/i, 'Mengkoordinasikan kepemimpinan harian, administrasi kesekretariatan, tata kelola keuangan, dan kebijakan strategis Al-Qudwah.'],
+  [/PSDM/i, 'Membina kaderisasi, kedisiplinan, serta peningkatan kapasitas sumber daya anggota dan pengurus Al-Qudwah.'],
+  [/Event Creative/i, 'Merancang konsep acara syiar Qur’ani, majelis haul, musabaqah, serta kegiatan kreatif Jam’iyah Al-Qudwah.'],
+  [/Humas/i, 'Menjalin komunikasi resmi dengan santri, alumni, wali santri, dan mitra dakwah Al-Qudwah.'],
+  [/Kewirausahaan/i, 'Mengelola kemandirian ekonomi organisasi termasuk pengembangan unit usaha dan merchandise resmi Al-Qudwah Store.'],
+  [/Multimedia/i, 'Mendokumentasikan kegiatan pembinaan, produksi desain dakwah visual, dan publikasi kanal media resmi Al-Qudwah.'],
+  [/Peralatan/i, 'Menyiapkan sarana prasarana, tata suara tilawah, dan perlengkapan teknis seluruh majelis serta kegiatan Al-Qudwah.'],
+  [/Pertamuan/i, 'Mengatur penyambutan masayikh, asatidz, wali santri, dan tamu kehormatan dalam berbagai agenda resmi Al-Qudwah.'],
+  [/Tilawah/i, 'Menggerakkan pembinaan qari’, halaqah tilawah bersanad, pendalaman tajwid, qira’at, dan seni nagham Al-Qur’an.'],
+  [/Qiraat|Nagham/i, 'Mendalami variasi qira’at mutawatirah serta penguasaan lagu dan irama tilawah Al-Qur’an yang mujawwad.'],
+  [/Tajwid/i, 'Menjaga ketepatan makhraj, shifatul huruf, dan kefasihan hukum bacaan Al-Qur’an bersanad.'],
+  [/Kajian Kitab/i, 'Mengkaji literatur ilmu Al-Qur’an, kaidah tajwid Matan Jazariyah, dan adab ahlul Qur’an.'],
+  [/Publikasi/i, 'Menyebarkan informasi program, jadwal kajian, dan dokumentasi dakwah Al-Qudwah kepada masyarakat.'],
+];
+
+export function getMemberProfileDetails(member: MemberProfile): MemberProfileDetails {
+  const categoryLabel = member.type === 'pengurus' ? 'Pengurus Resmi' : 'Anggota Aktif';
+  const periodLabel = `Periode ${member.year}`;
+  const matched = DIVISION_DESCRIPTIONS.find(([pattern]) => pattern.test(member.division));
+  const description =
+    matched?.[1] ??
+    `Berperan aktif dalam khidmat pembinaan qari’, tajwid bersanad, qira’at, dan nagham di bawah naungan Jam’iyah Al-Qudwah pada ${periodLabel}.`;
+
+  return {
+    categoryLabel,
+    periodLabel,
+    focusArea: member.division,
+    description,
+  };
+}
+
+
 
 

@@ -14,6 +14,7 @@ import {
   verifyCertificateCode,
   parseUpdateDetailId,
   getUpdateDetailContent,
+  getMemberProfileDetails,
 } from './catalog';
 
 test('filterProgramsByCategory returns all or filtered subset cleanly', () => {
@@ -145,6 +146,22 @@ test('parseUpdateDetailId and getUpdateDetailContent handle update detail routes
   const releaseDetail = getUpdateDetailContent(INITIAL_UPDATES[1]);
   assert.equal(releaseDetail.timelinePoints.length, 3);
 });
+
+test('getMemberProfileDetails returns role category, period, and tailored division descriptions', () => {
+  const pengurus = getMembersForYearAndRole('2026', 'pengurus');
+  const kamil = pengurus.find((m) => m.name === 'Muhammad Kamil Al-Batawi');
+  assert.ok(kamil);
+  const kamilDetails = getMemberProfileDetails(kamil);
+  assert.equal(kamilDetails.categoryLabel, 'Pengurus Resmi');
+  assert.equal(kamilDetails.periodLabel, 'Periode 2026');
+  assert.match(kamilDetails.description, /Al-Qudwah/);
+
+  const anggota = getMembersForYearAndRole('2026', 'anggota');
+  const anggotaDetails = getMemberProfileDetails(anggota[0]);
+  assert.equal(anggotaDetails.categoryLabel, 'Anggota Aktif');
+  assert.equal(anggotaDetails.periodLabel, 'Periode 2026');
+});
+
 
 
 

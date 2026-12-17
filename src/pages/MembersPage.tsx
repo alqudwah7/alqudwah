@@ -1,12 +1,29 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X } from 'lucide-react';
-import { MEMBER_YEARS, getMembersForYearAndRole } from '../utils/catalog';
+import { Calendar, ShieldCheck, Users, X } from 'lucide-react';
+import {
+  MEMBER_YEARS,
+  getMemberProfileDetails,
+  getMembersForYearAndRole,
+  type MemberProfile,
+} from '../utils/catalog';
 import { withBase } from '../utils/paths';
 
 export const MembersPage: React.FC = () => {
   const [selectedYear, setSelectedYear] = useState<string>('2026');
   const [selectedRole, setSelectedRole] = useState<'anggota' | 'pengurus'>('anggota');
   const [showExplanationModal, setShowExplanationModal] = useState(false);
+  const [selectedMember, setSelectedMember] = useState<MemberProfile | null>(null);
+
+  useEffect(() => {
+    if (!selectedMember) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSelectedMember(null);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedMember]);
 
   const yearContainerRef = useRef<HTMLDivElement>(null);
   const yearWheelItems = [...MEMBER_YEARS, ...MEMBER_YEARS, ...MEMBER_YEARS];
@@ -200,9 +217,12 @@ export const MembersPage: React.FC = () => {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                       {groupMembers.map((person) => (
-                        <div
+                        <button
                           key={person.id}
-                          className="bg-white rounded-3xl p-6 border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col items-center text-center group"
+                          type="button"
+                          onClick={() => setSelectedMember(person)}
+                          aria-label={`Lihat profil ${person.name}, ${person.role}`}
+                          className="w-full bg-white rounded-3xl p-6 border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-2 hover:border-[#f3a953]/60 focus:outline-none focus:ring-2 focus:ring-[#f3a953] focus:ring-offset-2 transition-all duration-300 flex flex-col items-center text-center group cursor-pointer"
                         >
                           <div
                             className="w-32 h-32 rounded-full overflow-hidden mb-5 border-4 border-orange-100 group-hover:border-brand-orange transition-colors duration-300 shadow-sm flex items-center justify-center text-3xl font-black text-white"
@@ -220,7 +240,7 @@ export const MembersPage: React.FC = () => {
                           <p className="text-gray-500 text-xs font-medium leading-relaxed">
                             {person.division}
                           </p>
-                        </div>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -229,9 +249,12 @@ export const MembersPage: React.FC = () => {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
                 {members.map((person) => (
-                  <div
+                  <button
                     key={person.id}
-                    className="bg-white rounded-3xl p-6 border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col items-center text-center group"
+                    type="button"
+                    onClick={() => setSelectedMember(person)}
+                    aria-label={`Lihat profil ${person.name}, ${person.role}`}
+                    className="w-full bg-white rounded-3xl p-6 border border-gray-100 shadow-[0_10px_30px_rgba(0,0,0,0.04)] hover:shadow-xl hover:-translate-y-2 hover:border-[#f3a953]/60 focus:outline-none focus:ring-2 focus:ring-[#f3a953] focus:ring-offset-2 transition-all duration-300 flex flex-col items-center text-center group cursor-pointer"
                   >
                     <div
                       className="w-32 h-32 rounded-full overflow-hidden mb-5 border-4 border-orange-100 group-hover:border-brand-orange transition-colors duration-300 shadow-sm flex items-center justify-center text-3xl font-black text-white"
@@ -249,7 +272,7 @@ export const MembersPage: React.FC = () => {
                     <p className="text-gray-500 text-xs font-medium leading-relaxed">
                       {person.division}
                     </p>
-                  </div>
+                  </button>
                 ))}
               </div>
             )}
@@ -298,6 +321,90 @@ export const MembersPage: React.FC = () => {
           </div>
         </div>
       )}
+      {selectedMember && (() => {
+        const profile = getMemberProfileDetails(selectedMember);
+        return (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Profil ${selectedMember.name}`}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+            onClick={() => setSelectedMember(null)}
+          >
+            <div
+              className="w-full max-w-md rounded-[2rem] bg-white p-7 sm:p-8 border border-gray-100 shadow-2xl space-y-5 relative"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedMember(null)}
+                aria-label="Tutup profil"
+                className="absolute top-6 right-6 p-2 rounded-full hover:bg-gray-100 text-black"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <div className="flex flex-col items-center text-center pt-2">
+                <div
+                  className="w-24 h-24 rounded-full border-4 border-orange-100 shadow-sm flex items-center justify-center text-2xl font-black text-white mb-4"
+                  style={{ backgroundColor: selectedMember.accentHex }}
+                  aria-hidden="true"
+                >
+                  {selectedMember.initials}
+                </div>
+                <span className="inline-block bg-[#fbeed9] text-[#b45309] text-[11px] font-extrabold px-3 py-1 rounded-full mb-2">
+                  {profile.categoryLabel} · {profile.periodLabel}
+                </span>
+                <h3 className="text-xl font-black text-black leading-snug">
+                  {selectedMember.name}
+                </h3>
+                <p className="text-sm font-bold text-brand-orange mt-1">
+                  {selectedMember.role}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3 text-left">
+                <div className="rounded-2xl bg-[#fcfaf7] border border-stone-200/80 p-3.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-gray-500 mb-1">
+                    <Users className="w-3.5 h-3.5 text-brand-orange" aria-hidden="true" />
+                    <span>Divisi / Amanah</span>
+                  </div>
+                  <p className="text-xs font-extrabold text-black leading-snug">
+                    {profile.focusArea}
+                  </p>
+                </div>
+                <div className="rounded-2xl bg-[#fcfaf7] border border-stone-200/80 p-3.5">
+                  <div className="flex items-center gap-1.5 text-[11px] font-bold text-gray-500 mb-1">
+                    <Calendar className="w-3.5 h-3.5 text-brand-orange" aria-hidden="true" />
+                    <span>Masa Bakti</span>
+                  </div>
+                  <p className="text-xs font-extrabold text-black leading-snug">
+                    {profile.periodLabel}
+                  </p>
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-[#59433d] text-white p-4 space-y-1.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-[#f3a953]">
+                  <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Bidang Khidmat Al-Qudwah</span>
+                </div>
+                <p className="text-xs text-white/90 leading-relaxed">
+                  {profile.description}
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setSelectedMember(null)}
+                className="w-full bg-brand-orange text-white px-6 py-2.5 rounded-full text-xs font-bold hover:bg-orange-500 transition-colors"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        );
+      })()}
     </div>
   );
 };
